@@ -133,8 +133,9 @@ def execute_trade(state, side, bid, ask, size=1):
     else:
         raise ValueError("side must be 'buy' or 'sell'")
 
-# Step 7 - mark_to_market_pnl (not yet solved)
-# TODO: implement
+# Step 7 - mark_to_market_pnl
+def mark_to_market_pnl(cash, inventory, settlement_value):
+    return float(cash + inventory * settlement_value)
 
 # Step 8 - adverse_selection_loss (not yet solved)
 # TODO: implement
