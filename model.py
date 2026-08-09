@@ -15,8 +15,28 @@ def expected_value(values, probabilities):
 
     return float(np.sum(values * probabilities))
 
-# Step 2 - one_reroll_die_value (not yet solved)
-# TODO: implement
+# Step 2 - one_reroll_die_value
+def one_reroll_die_value(sides):
+    values = list(range(1, sides + 1))
+    probabilities = [1 / sides] * sides
+
+    # Expected value of the second roll
+    reroll_value = expected_value(values, probabilities)
+
+    # Reroll whenever the first roll is worse than the expected
+    # value of taking a fresh roll.
+    reroll_faces = [x for x in values if x < reroll_value]
+
+    # Expected winnings under the optimal policy
+    value = expected_value(
+        [max(x, reroll_value) for x in values],
+        probabilities
+    )
+
+    return {
+        'value': float(value),
+        'reroll_faces': sorted(reroll_faces)
+    }
 
 # Step 3 - pay_per_reroll_die_game (not yet solved)
 # TODO: implement
