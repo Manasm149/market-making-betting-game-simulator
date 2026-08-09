@@ -156,8 +156,9 @@ def adverse_selection_loss(fair_value, bid, ask, informed_values, informed_proba
 
     return float(np.sum(loss * probabilities))
 
-# Step 9 - uncertainty_spread (not yet solved)
-# TODO: implement
+# Step 9 - uncertainty_spread
+def uncertainty_spread(base_spread, uncertainty):
+    return float(base_spread + uncertainty)
 
 # Step 10 - inventory_skewed_quotes (not yet solved)
 # TODO: implement
