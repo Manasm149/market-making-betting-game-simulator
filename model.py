@@ -38,8 +38,31 @@ def one_reroll_die_value(sides):
         'reroll_faces': sorted(reroll_faces)
     }
 
-# Step 3 - pay_per_reroll_die_game (not yet solved)
-# TODO: implement
+# Step 3 - pay_per_reroll_die_game
+def pay_per_reroll_die_game(sides, reroll_cost):
+    best_value = float("-inf")
+    best_threshold = 1
+
+    # If we keep whenever roll >= threshold,
+    # V = average payoff from keeping rolls + reroll value from
+    # rolls below threshold.
+    for threshold in range(1, sides + 1):
+        # Expected value if we reroll
+        # V = [sum(threshold..sides) + (threshold-1)*(V-cost)] / sides
+        keep_sum = sum(range(threshold, sides + 1))
+        rerolls = threshold - 1
+
+        # Solve the equation for V
+        value = (keep_sum - rerolls * reroll_cost) / (sides - rerolls)
+
+        if value > best_value:
+            best_value = value
+            best_threshold = threshold
+
+    return {
+        'threshold': best_threshold,
+        'value': float(best_value)
+    }
 
 # Step 4 - red_black_card_game_value (not yet solved)
 # TODO: implement
