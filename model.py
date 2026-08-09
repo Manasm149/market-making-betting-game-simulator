@@ -160,8 +160,15 @@ def adverse_selection_loss(fair_value, bid, ask, informed_values, informed_proba
 def uncertainty_spread(base_spread, uncertainty):
     return float(base_spread + uncertainty)
 
-# Step 10 - inventory_skewed_quotes (not yet solved)
-# TODO: implement
+# Step 10 - inventory_skewed_quotes
+def inventory_skewed_quotes(fair_value, spread_width, inventory, skew_strength):
+    half_spread = spread_width / 2
+    shift = inventory * skew_strength
+
+    return {
+        'bid': fair_value - half_spread - shift,
+        'ask': fair_value + half_spread - shift
+    }
 
 # Step 11 - update_fair_value_from_trade (not yet solved)
 # TODO: implement
