@@ -114,8 +114,24 @@ def make_quotes(fair_value, spread_width):
         'ask': fair_value + half_spread
     }
 
-# Step 6 - execute_trade (not yet solved)
-# TODO: implement
+# Step 6 - execute_trade
+def execute_trade(state, side, bid, ask, size=1):
+    if side == 'buy':
+        # Counterparty buys from us at the ask
+        return {
+            'cash': state['cash'] + ask * size,
+            'inventory': state['inventory'] - size
+        }
+
+    elif side == 'sell':
+        # Counterparty sells to us at the bid
+        return {
+            'cash': state['cash'] - bid * size,
+            'inventory': state['inventory'] + size
+        }
+
+    else:
+        raise ValueError("side must be 'buy' or 'sell'")
 
 # Step 7 - mark_to_market_pnl (not yet solved)
 # TODO: implement
