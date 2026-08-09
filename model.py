@@ -64,8 +64,46 @@ def pay_per_reroll_die_game(sides, reroll_cost):
         'value': float(best_value)
     }
 
-# Step 4 - red_black_card_game_value (not yet solved)
-# TODO: implement
+# Step 4 - red_black_card_game_value
+def red_black_card_game_value(num_red, num_black):
+    # dp[r][b] = optimal expected future payout
+    # with r red and b black cards remaining
+
+    dp = [[0.0] * (num_black + 1)
+          for _ in range(num_red + 1)]
+
+    for r in range(num_red + 1):
+        for b in range(num_black + 1):
+
+            if r == 0 and b == 0:
+                dp[r][b] = 0.0
+                continue
+
+            total = r + b
+
+            continue_value = 0.0
+
+            if r > 0:
+                continue_value += (
+                    r / total
+                ) * (1 + dp[r - 1][b])
+
+            if b > 0:
+                continue_value += (
+                    b / total
+                ) * (-1 + dp[r][b - 1])
+
+            dp[r][b] = max(0.0, continue_value)
+
+    value = dp[num_red][num_black]
+
+    # Ties go to stopping
+    stop_now = (value == 0.0)
+
+    return {
+        'value': float(value),
+        'stop_now': stop_now
+    }
 
 # Step 5 - make_quotes (not yet solved)
 # TODO: implement
