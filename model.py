@@ -181,8 +181,32 @@ def update_fair_value_from_trade(fair_value, side, bid, ask, adjustment):
     else:
         raise ValueError("side must be 'buy' or 'sell'")
 
-# Step 12 - update_remaining_card_value (not yet solved)
-# TODO: implement
+# Step 12 - update_remaining_card_value
+def update_remaining_card_value(remaining_counts, revealed_value):
+    counts = remaining_counts.copy()
+
+    counts[revealed_value] -= 1
+
+    if counts[revealed_value] == 0:
+        del counts[revealed_value]
+
+    total = sum(counts.values())
+
+    if total == 0:
+        mean_value = 0.0
+    else:
+        values = list(counts.keys())
+        probabilities = [
+            count / total
+            for count in counts.values()
+        ]
+
+        mean_value = expected_value(values, probabilities)
+
+    return {
+        'remaining_counts': counts,
+        'expected_value': float(mean_value)
+    }
 
 # Step 13 - run_market_making_episode (not yet solved)
 # TODO: implement
