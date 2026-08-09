@@ -137,8 +137,24 @@ def execute_trade(state, side, bid, ask, size=1):
 def mark_to_market_pnl(cash, inventory, settlement_value):
     return float(cash + inventory * settlement_value)
 
-# Step 8 - adverse_selection_loss (not yet solved)
-# TODO: implement
+# Step 8 - adverse_selection_loss
+import numpy as np
+
+def adverse_selection_loss(fair_value, bid, ask, informed_values, informed_probabilities):
+    values = np.asarray(informed_values)
+    probabilities = np.asarray(informed_probabilities)
+
+    loss = np.where(
+        values > ask,
+        values - ask,
+        np.where(
+            values < bid,
+            bid - values,
+            0.0
+        )
+    )
+
+    return float(np.sum(loss * probabilities))
 
 # Step 9 - uncertainty_spread (not yet solved)
 # TODO: implement
