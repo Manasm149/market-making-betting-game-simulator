@@ -26,5 +26,3 @@ python scaffold.py
 - [ ] **14.** summarize_episode_pnls
 
 ---
-
-Built on Deep-ML.
